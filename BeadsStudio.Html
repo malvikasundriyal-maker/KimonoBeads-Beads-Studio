@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Bead Studio — Cyberpunk Tech</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1: #06020a; --bg2:#0c0520;
+  --panel: rgba(255,255,255,0.03);
+  --neon1: #ff4da6; --neon2: #8b5cff; --neon3: #4dd2ff;
+  --muted: #9aa0b4;
+}
+*{box-sizing:border-box}
+html,body{height:100%;}
+body{
+  margin:0; font-family: 'Poppins', sans-serif; background: radial-gradient(1200px 600px at 10% 10%, rgba(75,0,130,0.12), transparent), linear-gradient(180deg,var(--bg1),var(--bg2)); color:#e6e9f0; -webkit-font-smoothing:antialiased;
+}
+.container{max-width:1200px;margin:28px auto;display:grid;grid-template-columns:300px 1fr 320px;gap:20px;padding:18px}
+.header{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;max-width:1200px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--neon1),var(--neon2));display:grid;place-items:center;font-weight:700;color:#0b0810;box-shadow:0 8px 30px rgba(139,92,255,0.12)}
+.title{font-family:'Orbitron',sans-serif;font-weight:700;letter-spacing:0.6px;color:var(--neon3);font-size:20px}
+.subtitle{font-size:12px;color:var(--muted);margin-top:2px}
+.header .actions{display:flex;gap:8px}
+.action{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:8px 12px;border-radius:10px;color:var(--muted);cursor:pointer}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.04);border-radius:14px;padding:16px;box-shadow:0 8px 40px rgba(11,6,20,0.6)}
+.sidebar .section-title{font-weight:700;color:#cfc3ff;margin-bottom:12px;font-family:'Orbitron',sans-serif}
+.input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#e6e9f0}
+.cat{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.cat button{padding:8px 10px;border-radius:10px;border:none;background:transparent;color:var(--muted);font-weight:600;cursor:pointer}
+.cat button.active{background:linear-gradient(90deg,var(--neon1),var(--neon2));color:#0b0810;box-shadow:0 10px 30px rgba(139,92,255,0.12)}
+.bead-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bead{display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);cursor:grab}
+.bead .icon{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));display:grid;place-items:center;font-weight:700}
+.preview{display:flex;flex-direction:column;align-items:center;gap:16px}
+.preview-hero{width:560px;height:560px;border-radius:24px;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,0.03);background:linear-gradient(180deg, rgba(13,6,20,0.6), rgba(4,2,8,0.6));box-shadow: 0 20px 60px rgba(11,6,20,0.8)}
+.hero-glow{position:absolute;inset:0;background:radial-gradient(circle at 10% 20%, rgba(139,92,255,0.12), transparent 8%), radial-gradient(circle at 80% 80%, rgba(77,210,255,0.08), transparent 10%);pointer-events:none}
+.bracelet{width:420px;height:420px;border-radius:50%;position:relative;display:grid;place-items:center;margin:auto;border:1px solid rgba(255,255,255,0.02);backdrop-filter: blur(6px);}
+.slot{position:absolute;width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03);box-shadow:0 6px 24px rgba(11,6,20,0.6);transition:transform .14s ease}
+.slot .bead-inner{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:linear-gradient(135deg,var(--neon1),var(--neon2));color:#0b0810}
+.controls{display:flex;gap:10px}
+.btn{padding:12px 16px;border-radius:12px;border:none;background:linear-gradient(90deg,var(--neon1),var(--neon2));color:#0b0810;font-weight:700;cursor:pointer}
+.ghost{padding:12px 16px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--muted)}
+.rightpanel h3{margin-top:0;color:#cfc3ff;font-family:'Orbitron'}
+.prop{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed rgba(255,255,255,0.03)}
+.bead-count{display:flex;align-items:center;gap:10px;margin-top:8px}
+.bead-count input{width:90px;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#e6e9f0;font-weight:700}
+.footer{max-width:1200px;margin:18px auto;display:flex;justify-content:space-between;gap:12px;padding:0 18px}
+.small{font-size:13px;color:var(--muted)}
+.toast{position:fixed;right:24px;bottom:24px;padding:12px 18px;border-radius:12px;background:linear-gradient(90deg,var(--neon1),var(--neon2));color:#0b0810;display:none}
+.badge{padding:6px 10px;border-radius:999px;background:linear-gradient(90deg,var(--neon3),var(--neon2));color:#06020a;font-weight:700}
+@media (max-width:1100px){.container{grid-template-columns:1fr;}.preview-hero{width:100%;height:420px} .preview{align-items:stretch}}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="brand">
+    <div class="logo">KB</div>
+    <div>
+      <div class="title">Bead Studio</div>
+      <div class="subtitle">Design · Personalise · Track</div>
+    </div>
+  </div>
+  <div class="actions">
+    <button class="action">Library</button>
+    <button class="action">Community</button>
+    <button class="action">Account</button>
+  </div>
+</header>
+
+<main class="container">
+  <aside class="card sidebar">
+    <div class="section-title">Bead Library</div>
+    <input class="input" id="search" placeholder="Search beads: heart, mood, focus..."/>
+    <div class="cat"><button class="active" data-cat="all">All</button><button data-cat="health">Health</button><button data-cat="mood">Mood</button><button data-cat="focus">Focus</button><button data-cat="style">Style</button></div>
+
+    <div class="bead-grid" id="beadList"></div>
+
+    <div style="margin-top:18px" class="section-title">Materials & Finishes</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+      <div class="bead">Rosewood</div><div class="bead">Matte Black</div><div class="bead">Polished Crystal</div><div class="bead">Electro Gold</div>
+    </div>
+  </aside>
+
+  <section class="preview card preview">
+    <div style="display:flex;align-items:center;gap:18px;flex-direction:column;">
+      <div class="preview-hero">
+        <div class="hero-glow"></div>
+        <div class="bracelet" id="bracelet"></div>
+      </div>
+
+      <div class="bead-count card" style="display:flex;align-items:center;gap:12px;padding:12px 16px;width:560px;">
+        <div>
+          <div style="font-weight:700;color:#f3e8ff">Number of beads</div>
+          <div class="small">Adjust how many beads your bracelet will have</div>
+        </div>
+        <div style="margin-left:auto;display:flex;align-items:center;gap:8px">
+          <input id="beadCount" type="number" min="4" max="24" value="10" />
+          <button class="btn" id="randomize">Randomize</button>
+        </div>
+      </div>
+
+      <div class="controls"><button class="btn" id="tryAR">Try on (AR)</button><button class="ghost" id="clearBtn">Clear</button></div>
+    </div>
+  </section>
+
+  <aside class="card rightpanel">
+    <h3>Selected beads <span class="badge" id="countBadge">0</span></h3>
+    <div id="selectedList" class="small">No beads selected</div>
+
+    <div style="margin-top:18px">
+      <h4 style="margin:0 0 8px">Pricing</h4>
+      <div class="prop"><div>Base (master bead)</div><div>£25</div></div>
+      <div id="breakdown"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px"><div class="small">Estimated total</div><div style="font-weight:800;font-size:20px" id="totalPrice">£0</div></div>
+      <div style="margin-top:14px;display:flex;gap:10px"><button class="btn" id="saveStyle">Save style</button><button class="action" id="shareBtn">Share</button></div>
+      <div style="margin-top:14px" class="small">No notifications by default. Gentle reminders can be enabled in Settings.</div>
+    </div>
+  </aside>
+</main>
+
+<div class="footer" style="padding:0 18px;">
+  <div class="card" style="display:flex;align-items:center;gap:12px"><div style="width:10px;height:10px;border-radius:50%;background:var(--neon1)"></div><div class="small">Tip: Drag a bead from the left and drop onto any slot. Click a bead to remove.</div></div>
+  <div class="card" style="display:flex;align-items:center;gap:12px"><div class="small">Items: <strong id="cartCount">0</strong></div><div class="small">Total: <strong id="cartPrice">£0</strong></div></div>
+</div>
+
+<div id="toast" class="toast">Saved</div>
+
+<script>
+const beads = [
+  {id:'master',name:'Master Bead',cat:'core',price:25,icon:'🧩'},
+  {id:'hr',name:'Heart Rate',cat:'health',price:30,icon:'❤️'},
+  {id:'temp',name:'Skin Temp',cat:'health',price:18,icon:'🌡️'},
+  {id:'steps',name:'Motion (Steps)',cat:'health',price:14,icon:'👣'},
+  {id:'mood',name:'Mood Tap',cat:'mood',price:16,icon:'😊'},
+  {id:'focus',name:'Focus Pulse',cat:'focus',price:20,icon:'🌬️'},
+  {id:'moon',name:'Moon Symbol',cat:'style',price:12,icon:'🌙'},
+  {id:'flag',name:'Flag Bead',cat:'style',price:10,icon:'🏳️'}
+];
+
+const beadList = document.getElementById('beadList');
+const bracelet = document.getElementById('bracelet');
+const selectedList = document.getElementById('selectedList');
+const breakdown = document.getElementById('breakdown');
+const totalPrice = document.getElementById('totalPrice');
+const cartCount = document.getElementById('cartCount');
+const cartPrice = document.getElementById('cartPrice');
+const toast = document.getElementById('toast');
+const beadCountInput = document.getElementById('beadCount');
+const countBadge = document.getElementById('countBadge');
+
+function renderBeadList(filter='all'){ beadList.innerHTML=''; const q=document.getElementById('search').value.toLowerCase(); beads.filter(b=>filter==='all'||b.cat===filter).filter(b=>b.name.toLowerCase().includes(q)).forEach(b=>{ const el=document.createElement('div'); el.className='bead'; el.draggable=true; el.dataset.id=b.id; el.innerHTML=`<div class="icon">${b.icon}</div><div style="font-weight:700">${b.name}<div style="font-size:12px;color:var(--muted)">£${b.price}</div></div>`; beadList.appendChild(el); el.addEventListener('dragstart', e=> e.dataTransfer.setData('text/plain', b.id)); }) }
+renderBeadList();
+
+document.querySelectorAll('.cat button').forEach(btn=> btn.addEventListener('click', ()=>{ document.querySelectorAll('.cat button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); renderBeadList(btn.dataset.cat); }));
+document.getElementById('search').addEventListener('input', ()=> renderBeadList(document.querySelector('.cat button.active').dataset.cat));
+
+let SLOT_COUNT = parseInt(beadCountInput.value,10) || 10; let slots = new Array(SLOT_COUNT).fill(null);
+
+function placeSlots(){ bracelet.innerHTML=''; const cx=210, cy=210, r=150; for(let i=0;i<SLOT_COUNT;i++){ const angle = (i / SLOT_COUNT) * Math.PI * 2 - Math.PI/2; const x = cx + Math.cos(angle)*r - 33; const y = cy + Math.sin(angle)*r - 33; const slot = document.createElement('div'); slot.className='slot'; slot.style.left = x+'px'; slot.style.top = y+'px'; slot.dataset.index=i; slot.innerHTML = `<div class="bead-inner" data-index="${i}">${slots[i]?slots[i].icon:''}</div>`; bracelet.appendChild(slot);
+      slot.addEventListener('dragover', e=>{ e.preventDefault(); slot.style.transform='scale(1.05)'; });
+      slot.addEventListener('dragleave', e=> slot.style.transform='');
+      slot.addEventListener('drop', e=>{ e.preventDefault(); slot.style.transform=''; const id=e.dataTransfer.getData('text/plain'); addBeadToSlot(id, i); });
+      slot.addEventListener('click', ()=> removeBead(i));
+  } }
+
+function addBeadToSlot(id,index){ const b = beads.find(x=>x.id===id); if(!b) return; slots[index]=b; updateUI(); }
+function removeBead(index){ slots[index]=null; updateUI(); }
+
+function updateUI(){ document.querySelectorAll('.slot .bead-inner').forEach(el=>{ const i=Number(el.dataset.index); el.textContent = slots[i]?slots[i].icon:''; }); const selected = slots.filter(s=>s); selectedList.innerHTML = selected.length? selected.map(s=>`<div style="display:flex;justify-content:space-between;padding:8px 0">${s.name}<strong>£${s.price}</strong></div>`).join('') : 'No beads selected'; breakdown.innerHTML = selected.map(s=>`<div class="prop"><div>${s.name}</div><div>£${s.price}</div></div>`).join(''); const total = selected.reduce((a,c)=>a+(c?c.price:0),25); totalPrice.textContent = '£'+total; cartCount.textContent = selected.length + 1; cartPrice.textContent = '£'+total; countBadge.textContent = selected.length; }
+
+function initSlots(){ SLOT_COUNT = Math.max(4, Math.min(24, parseInt(beadCountInput.value)||10)); slots = new Array(SLOT_COUNT).fill(null); slots[0]=beads.find(b=>b.id==='master'); placeSlots(); updateUI(); }
+beadCountInput.addEventListener('change', ()=> initSlots()); initSlots();
+
+document.getElementById('clearBtn').addEventListener('click', ()=>{ slots = new Array(SLOT_COUNT).fill(null); slots[0]=beads.find(b=>b.id==='master'); updateUI(); placeSlots(); });
+
+document.getElementById('randomize').addEventListener('click', ()=>{ slots = new Array(SLOT_COUNT).fill(null); slots[0]=beads.find(b=>b.id==='master'); for(let i=1;i<SLOT_COUNT;i++){ if(Math.random()>0.5) slots[i]=beads[Math.floor(Math.random()*beads.length)]; } updateUI(); placeSlots(); });
+
+document.getElementById('tryAR').addEventListener('click', ()=> alert('AR Try-on placeholder — integrate WebXR / device camera in production.'));
+
+document.getElementById('saveStyle').addEventListener('click', ()=>{ const name = prompt('Name this style','Everyday'); if(!name) return; const payload = {name, slots: slots.map(s=> s? s.id : null), created: Date.now()}; const existing = JSON.parse(localStorage.getItem('kb_styles')||'[]'); existing.push(payload); localStorage.setItem('kb_styles', JSON.stringify(existing)); toast.style.display='block'; setTimeout(()=> toast.style.display='none',1400); });
+
+document.getElementById('shareBtn').addEventListener('click', ()=>{ const url = location.href + '#share=' + encodeURIComponent(JSON.stringify(slots.map(s=> s? s.id : null))); navigator.clipboard?.writeText(url).then(()=> alert('Share link copied to clipboard')); });
+
+// enable dragging from dynamically created list
+const observer = new MutationObserver(()=>{ document.querySelectorAll('.bead').forEach(el=>{ if(!el.draggable){ el.draggable=true; el.addEventListener('dragstart', e=> e.dataTransfer.setData('text/plain', el.dataset.id)); }}); });
+observer.observe(beadList,{childList:true});
+
+</script>
+</body>
+</html>
